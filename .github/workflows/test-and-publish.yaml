@@ -27,9 +27,9 @@ jobs:
     strategy:
       matrix:
         version: [
-          { node: "20.x", npm: "10" },
           { node: "22.x", npm: "10" },
-          { node: "24.x", npm: "10" }
+          { node: "24.x", npm: "10" },
+          { node: "26.x", npm: "10" }
         ]
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
@@ -50,7 +50,7 @@ jobs:
       - run: npm run test:cov:all
         name: Launch tests for each packages
 
-  # Out of the matrix: the oxlint.config.mts config file needs Node.js >= 22.18
+  # Out of the matrix: lint and formatting don't depend on the Node.js version
   lint:
     runs-on: ubuntu-latest
     steps:
