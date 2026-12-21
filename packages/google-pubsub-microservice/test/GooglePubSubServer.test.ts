@@ -1,5 +1,4 @@
 import { setTimeout } from 'node:timers/promises';
-
 import { GCPubSubServer } from '../src';
 import {
   SUBSCRIPTION_NAME,

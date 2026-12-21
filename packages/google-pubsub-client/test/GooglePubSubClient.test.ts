@@ -1,14 +1,14 @@
 const Emulator = require('google-pubsub-emulator');
-import { GCPubSub } from '@algoan/pubsub';
+import { setTimeout } from 'node:timers/promises';
 import { GCPubSubServer } from '@algoan/nestjs-google-pubsub-microservice';
+import { GCPubSub } from '@algoan/pubsub';
 import { INestApplication, INestMicroservice } from '@nestjs/common';
 import { TestingModule } from '@nestjs/testing';
-import { setTimeout } from 'node:timers/promises';
 import * as request from 'supertest';
+import { GCPubSubClient } from '../src';
 import { getTestingApplication } from './client-app/main';
 import { AppService } from './server-app/app.service';
 import { getTestingServer } from './server-app/main';
-import { GCPubSubClient } from '../src';
 
 describe('GooglePubSubServer', () => {
   const projectId: string = 'algoan-test';

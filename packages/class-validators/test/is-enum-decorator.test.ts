@@ -1,5 +1,5 @@
-import { IsEnum } from '../src/is-enum.decorator';
 import { Validator, ValidatorOptions } from 'class-validator';
+import { IsEnum } from '../src/is-enum.decorator';
 
 function validateValues(
   object: { testProperty: any },

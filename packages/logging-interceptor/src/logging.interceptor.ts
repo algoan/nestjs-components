@@ -10,9 +10,9 @@ import {
   Optional,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
+import { parse, stringify } from 'flatted';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { parse, stringify } from 'flatted';
 import { LogOptions, METHOD_LOG_METADATA, TruncationOptions } from './log.decorator';
 
 /**

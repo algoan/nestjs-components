@@ -1,10 +1,9 @@
 /* eslint-disable */
 import { Controller, ExecutionContext, Get, INestApplication, Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { Test, TestingModule } from '@nestjs/testing';
 import { DecodeJWT } from '../src/decode-jwt.decorator';
 import { User } from '../src/user.decorator';
-
-import { APP_GUARD } from '@nestjs/core';
 
 const fakeJWT: string =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IddsqkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
