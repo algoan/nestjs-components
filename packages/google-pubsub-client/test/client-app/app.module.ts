@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-
 import { GCPubSubClient } from '../../src';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -13,12 +12,11 @@ import { AppService } from './app.service';
     AppService,
     {
       provide: 'PUBSUB_CLIENT',
-      useFactory: () => {
-        return new GCPubSubClient({
+      useFactory: () =>
+        new GCPubSubClient({
           projectId: 'algoan-test',
           port: 4000,
-        });
-      },
+        }),
     },
   ],
 })

@@ -30,7 +30,7 @@ Routine updates are grouped into one weekly PR (Monday before 6am, Europe/Paris)
 the same schedule, one PR each. A new npm version is only proposed once it is 3 days old
 (`security:minimumReleaseAgeNpm`), and `minimumReleaseAgePackageManagerSync` gives npm the same
 wait, so the weekly lockfile maintenance skips younger transitive versions too. Our `@algoan`
-packages (`@algoan/pubsub`, `@algoan/eslint-config`) don't wait. Lockfile maintenance runs weekly
+packages (`@algoan/pubsub`, `@algoan/oxlint-config`) don't wait. Lockfile maintenance runs weekly
 too.
 
 `algoan/renovate-security-actions` updates come in their own weekly PR

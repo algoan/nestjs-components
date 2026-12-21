@@ -1,6 +1,5 @@
 import { INestMicroservice } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-
 import { GCPubSubServer } from '../../src';
 import { AppModule } from './app.module';
 

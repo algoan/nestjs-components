@@ -1,6 +1,6 @@
 import { INestApplication } from '@nestjs/common';
-import { createTestAppModule } from './helpers';
 import * as request from 'supertest';
+import { createTestAppModule } from './helpers';
 
 describe('E2e tests related to the DecodeJWT ParamDecorator', () => {
   let app: INestApplication;

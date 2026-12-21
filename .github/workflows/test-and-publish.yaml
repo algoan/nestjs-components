@@ -27,9 +27,9 @@ jobs:
     strategy:
       matrix:
         version: [
-          { node: "20.x", npm: "10" },
           { node: "22.x", npm: "10" },
-          { node: "24.x", npm: "10" }
+          { node: "24.x", npm: "10" },
+          { node: "26.x", npm: "10" }
         ]
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
@@ -47,28 +47,44 @@ jobs:
       - run: npm i -g npm@${{ matrix.version.npm }}
       - run: npm i
         name: Install root dependencies
-      - run: npm run lint
-        name: Lint all packages
       - run: npm run test:cov:all
         name: Launch tests for each packages
+
+  # Out of the matrix: lint and formatting don't depend on the Node.js version
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '24.x'
+          cache: 'npm'
+      - run: npm ci
+        name: Install root dependencies
+      - run: npm run format:check
+        name: Check the formatting
+      - run: npm run lint
+        name: Lint all packages
 
   # One stable check name for the whole matrix: the matrix job names change with the Node.js
   # versions and contain a comma, so neither a ruleset nor renovate-automerge can list them.
   tests:
     name: Tests
-    needs: test
+    needs: [test, lint]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Check every matrix job succeeded
+      - name: Check every matrix job and the lint succeeded
         env:
-          RESULT: ${{ needs.test.result }}
-        run: test "$RESULT" = success
+          TEST_RESULT: ${{ needs.test.result }}
+          LINT_RESULT: ${{ needs.lint.result }}
+        run: test "$TEST_RESULT" = success && test "$LINT_RESULT" = success
 
   publish:
     runs-on: ubuntu-latest
     if: ${{ github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch' }}
-    needs: test
+    needs: [test, lint]
     permissions:
       # Push the version commit and tags, and create the GitHub Releases
       contents: write
