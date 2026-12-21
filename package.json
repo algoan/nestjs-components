@@ -15,7 +15,7 @@
     "build:all": "lerna run build",
     "publish": "lerna publish --yes",
     "prettier": "prettier --write 'packages/*/{src,test}/**/*.ts'",
-    "lint": "eslint ./packages/*/src/*.ts ./packages/*/src/**/*.ts",
+    "lint": "oxlint packages/*/src",
     "prepare": "husky install"
   },
   "publishConfig": {
@@ -36,8 +36,8 @@
   "author": "algoan",
   "license": "ISC",
   "devDependencies": {
-    "@algoan/eslint-config": "^3.0.0",
     "@algoan/nestjs-google-pubsub-microservice": "file:../google-pubsub-microservice",
+    "@algoan/oxlint-config": "^1.0.0",
     "@algoan/pubsub": "^6.4.2",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
@@ -58,13 +58,14 @@
     "chai": "^4.5.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.4",
-    "eslint": "^10.11.0",
     "express": "^5.2.1",
     "google-pubsub-emulator": "^7.1.0",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "lerna": "^9.0.7",
     "lint-staged": "^16.4.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "parse-link-header": "^2.0.0",
     "prettier": "^3.9.8",
     "reflect-metadata": "^0.2.2",
@@ -78,7 +79,7 @@
   "lint-staged": {
     "**/*.ts": [
       "prettier --list-different",
-      "eslint"
+      "oxlint"
     ]
   },
   "dependencies": {
@@ -104,9 +105,6 @@
       "brace-expansion": "^5.0.9",
       "follow-redirects": "^1.16.1",
       "smol-toml": "^1.9.0"
-    },
-    "@typescript-eslint/typescript-estree@7": {
-      "minimatch": "^9.0.9"
     },
     "google-gax": {
       "uuid": "^11.1.1"
