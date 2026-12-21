@@ -14,7 +14,8 @@
     "test:cov:all": "lerna run test:cov",
     "build:all": "lerna run build",
     "publish": "lerna publish --yes",
-    "prettier": "prettier --write 'packages/*/{src,test}/**/*.ts'",
+    "format": "oxfmt 'packages/*/{src,test}/**/*.ts'",
+    "format:check": "oxfmt --check 'packages/*/{src,test}/**/*.ts'",
     "lint": "oxlint packages/*/src",
     "prepare": "husky install"
   },
@@ -64,10 +65,10 @@
     "jest": "^30.5.2",
     "lerna": "^9.0.7",
     "lint-staged": "^16.4.0",
+    "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.1.2000",
     "parse-link-header": "^2.0.0",
-    "prettier": "^3.9.8",
     "reflect-metadata": "^0.2.2",
     "rimraf": "^5.0.10",
     "rxjs": "^7.8.2",
@@ -78,7 +79,7 @@
   },
   "lint-staged": {
     "**/*.ts": [
-      "prettier --list-different",
+      "oxfmt --check",
       "oxlint"
     ]
   },
