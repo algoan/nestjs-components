@@ -84,7 +84,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     if: ${{ github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch' }}
-    needs: test
+    needs: [test, lint]
     permissions:
       # Push the version commit and tags, and create the GitHub Releases
       contents: write
