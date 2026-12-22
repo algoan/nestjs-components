@@ -1,7 +1,6 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus, Logger } from '@nestjs/common';
 import { HttpArgumentsHost } from '@nestjs/common/interfaces';
 import { Request, Response } from 'express';
-import { get } from 'lodash';
 import { getCode, getErrorMessage } from './error.utils';
 
 /**
@@ -79,7 +78,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
       status = exception.getStatus();
     } else {
       // Case of a PayloadTooLarge
-      const type: string | undefined = get(exception, 'type');
+      const type: string | undefined = exception?.type;
       status = type === 'entity.too.large' ? HttpStatus.PAYLOAD_TOO_LARGE : HttpStatus.INTERNAL_SERVER_ERROR;
     }
 
@@ -96,8 +95,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
       code = HttpStatus[HttpStatus.PAYLOAD_TOO_LARGE];
       message = `
         Your request entity size is too big for the server to process it:
-          - request size: ${get(exception, 'length')};
-          - request limit: ${get(exception, 'limit')}.`;
+          - request size: ${exception.length};
+          - request limit: ${exception.limit}.`;
     }
     const exceptionStack: string = 'stack' in exception ? exception.stack : '';
     if (status >= HttpStatus.INTERNAL_SERVER_ERROR) {
