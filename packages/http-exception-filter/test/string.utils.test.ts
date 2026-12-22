@@ -32,6 +32,12 @@ describe('toScreamingSnakeCase', () => {
     ['ÉcoleNormale', 'ECOLE_NORMALE'],
     ['straße', 'STRASSE'],
     ['Łódź', 'LODZ'],
+    ['STRAẞE', 'STRASSE'],
+    ['fooŧBar', 'FOOT_BAR'],
+    // Only the Latin-1 letters have a case for lodash: other letters never start a new word
+    ['fooǍBar', 'FOOǍ_BAR'],
+    ['приветМир', 'ПРИВЕТМИР'],
+    ['Hello 👋', 'HELLO_👋'],
     ['', ''],
     ['!?', ''],
   ])('formats %j as %j', (value: string, expected: string) => {
