@@ -95,7 +95,7 @@
   },
   "overrides": {
     "@grpc/grpc-js": "^1.14.4",
-    "tar": "^7.5.22",
+    "tar": "^8.0.2",
     "lerna": {
       "js-yaml": "^4.3.1",
       "pacote": "^21.5.1"
