@@ -1,5 +1,5 @@
 import { ValidationError } from 'class-validator';
-import { snakeCase, toUpper } from 'lodash';
+import { toScreamingSnakeCase } from './string.utils';
 /**
  *
  * Extract the stringified error code
@@ -57,7 +57,7 @@ export function getErrorMessage(exResponse: ExceptionResponse | string): string 
  * @returns - ex `Bad Request` become `BAD_REQUEST`
  */
 function formatErrorCode(error: string): string {
-  return toUpper(snakeCase(error));
+  return toScreamingSnakeCase(error);
 }
 
 /*
