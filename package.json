@@ -94,7 +94,7 @@
     "@algoan/nestjs-pagination": "file:packages/pagination"
   },
   "overrides": {
-    "@grpc/grpc-js": "^1.14.4",
+    "@grpc/grpc-js": "^1.14.6",
     "tar": "^8.0.2",
     "lerna": {
       "js-yaml": "^4.3.1",
